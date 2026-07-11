@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LUPI - Ludo Pajak Indonesia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="screen-cover" class="screen flex-bottom">
+        <img src="assets/images/cover.png" alt="Cover LUPI" class="bg-img">
+        <button id="btn-to-rules" class="btn-next">MULAI BERMAIN ➔</button>
+    </div>
+
+    <div id="screen-rules" class="screen flex-bottom hidden">
+        <img src="assets/images/rules.png" alt="Cara Bermain" class="bg-img">
+        <button id="btn-to-setup" class="btn-next">SELANJUTNYA ➔</button>
+    </div>
+
+    <div id="screen-setup" class="screen setup-screen hidden">
+        <div class="setup-fairy-lights setup-fairy-lights--left" aria-hidden="true">
+            <div class="fairy-wire"></div>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+        </div>
+        <div class="setup-fairy-lights setup-fairy-lights--right" aria-hidden="true">
+            <div class="fairy-wire"></div>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+        </div>
+
+        <div class="setup-content">
+            <h1 class="setup-title">PENGATURAN</h1>
+
+            <div class="player-count-selector">
+                <button type="button" class="btn-count-select active" data-players="2">2 Pemain</button>
+                <button type="button" class="btn-count-select" data-players="3">3 Pemain</button>
+                <button type="button" class="btn-count-select" data-players="4">4 Pemain</button>
+            </div>
+
+            <div class="setup-player-form">
+                <!-- Player 1 -->
+                <div class="player-setup-row" id="setup-row-1">
+                    <span class="player-color-badge color-purple">Ungu</span>
+                    <input type="text" class="player-name-input" id="player-name-1" value="Player 1"
+                        placeholder="Nama Pemain 1">
+                    <select class="player-type-select" id="player-type-1">
+                        <option value="human">Human</option>
+                        <option value="bot">Bot</option>
+                    </select>
+                </div>
+                <!-- Player 2 -->
+                <div class="player-setup-row" id="setup-row-2">
+                    <span class="player-color-badge color-red">Merah</span>
+                    <input type="text" class="player-name-input" id="player-name-2" value="Player 2"
+                        placeholder="Nama Pemain 2">
+                    <select class="player-type-select" id="player-type-2">
+                        <option value="human">Human</option>
+                        <option value="bot">Bot</option>
+                    </select>
+                </div>
+                <!-- Player 3 -->
+                <div class="player-setup-row disabled" id="setup-row-3">
+                    <span class="player-color-badge color-green">Hijau</span>
+                    <input type="text" class="player-name-input" id="player-name-3" value=""
+                        placeholder="Kosong / Inaktif" disabled>
+                    <select class="player-type-select" id="player-type-3" disabled>
+                        <option value="human">Human</option>
+                        <option value="bot">Bot</option>
+                    </select>
+                </div>
+                <!-- Player 4 -->
+                <div class="player-setup-row disabled" id="setup-row-4">
+                    <span class="player-color-badge color-blue">Biru</span>
+                    <input type="text" class="player-name-input" id="player-name-4" value=""
+                        placeholder="Kosong / Inaktif" disabled>
+                    <select class="player-type-select" id="player-type-4" disabled>
+                        <option value="human">Human</option>
+                        <option value="bot">Bot</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="btn-start-game" class="btn-next" style="margin-top: 25px;">MASUK KE PAPAN LUDO ➔</button>
+        </div>
+    </div>
+
+    <div id="screen-game" class="game-container hidden">
+        <div class="game-header">
+            <div class="logo">LUPI</div>
+            <div class="turn-indicator">
+                <h2>Giliran: <span id="current-player-display">Player 1</span></h2>
+            </div>
+            <div class="header-right">
+                <div class="status-box" id="game-status">Mulai permainan!</div>
+                <button id="btn-restart-game" class="btn-restart">Restart</button>
+            </div>
+        </div>
+
+        <div class="ludo-arena">
+            <div class="player-dice-panel dice-top-left" id="dice-panel-player-1">
+                <div class="dice-player-name">Ungu</div>
+                <img id="dice-player-1" class="dice-visual" data-player-id="1" src="assets/images/dadu1.jpeg"
+                    alt="Dadu Player Ungu">
+            </div>
+
+            <div class="player-dice-panel dice-top-right" id="dice-panel-player-2">
+                <div class="dice-player-name">Merah</div>
+                <img id="dice-player-2" class="dice-visual" data-player-id="2" src="assets/images/dadu1.jpeg"
+                    alt="Dadu Player Merah">
+            </div>
+
+            <div class="board" id="ludo-board"></div>
+
+            <div class="player-dice-panel dice-bottom-left" id="dice-panel-player-3">
+                <div class="dice-player-name">Hijau</div>
+                <img id="dice-player-3" class="dice-visual" data-player-id="3" src="assets/images/dadu1.jpeg"
+                    alt="Dadu Player Hijau">
+            </div>
+
+            <div class="player-dice-panel dice-bottom-right" id="dice-panel-player-4">
+                <div class="dice-player-name">Biru</div>
+                <img id="dice-player-4" class="dice-visual" data-player-id="4" src="assets/images/dadu1.jpeg"
+                    alt="Dadu Player Biru">
+            </div>
+        </div>
+    </div>
+
+    <div id="card-modal" class="modal hidden">
+        <div class="modal-content">
+            <div id="card-type-badge" class="badge">TIPE KARTU</div>
+            <h2 id="card-title">Judul Kartu</h2>
+            <p id="card-text">Deskripsi atau pertanyaan akan muncul di sini.</p>
+            <div id="quiz-options" class="quiz-container hidden"></div>
+            <button id="close-modal-btn" class="hidden">Tutup</button>
+            <div id="timer-display" class="hidden">Tunggu: <span id="time-left">3</span>s</div>
+        </div>
+    </div>
+
+    <div id="screen-victory" class="screen victory-screen hidden">
+        <div class="setup-fairy-lights setup-fairy-lights--left" aria-hidden="true">
+            <div class="fairy-wire"></div>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+        </div>
+        <div class="setup-fairy-lights setup-fairy-lights--right" aria-hidden="true">
+            <div class="fairy-wire"></div>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+            <span class="fairy-bulb"></span>
+        </div>
+
+        <div class="victory-content">
+            <div class="trophy-icon">🏆</div>
+            <h1 class="victory-title">GENERASI SADAR PAJAK</h1>
+            <h2 class="victory-subtitle">Juara!!!</h2>
+
+            <div class="victory-leaderboard">
+                <div class="victory-row" id="victory-juara-1">
+                    <img class="victory-piece-img" src="assets/images/paus.png" alt="">
+                    <span class="victory-rank">JUARA 1</span>
+                    <span class="victory-name">Paus</span>
+                </div>
+                <div class="victory-row" id="victory-juara-2">
+                    <img class="victory-piece-img" src="assets/images/dinosaurus.png" alt="">
+                    <span class="victory-rank">JUARA 2</span>
+                    <span class="victory-name">Dinosaurus</span>
+                </div>
+                <div class="victory-row" id="victory-juara-3">
+                    <img class="victory-piece-img" src="assets/images/kumbang.png" alt="">
+                    <span class="victory-rank">JUARA 3</span>
+                    <span class="victory-name">Kumbang</span>
+                </div>
+                <div class="victory-row" id="victory-juara-4">
+                    <img class="victory-piece-img" src="assets/images/beruang.png" alt="">
+                    <span class="victory-rank">JUARA 4</span>
+                    <span class="victory-name">Beruang</span>
+                </div>
+            </div>
+
+            <button id="btn-restart" class="btn-next" style="margin-top: 30px;">MAIN LAGI ➔</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
